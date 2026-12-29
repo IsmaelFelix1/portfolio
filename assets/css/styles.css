@@ -3803,6 +3803,14 @@ svg path[fill="currentColor"] {
     padding-block: 13px;
   }
 
+  /* Sem backdrop-filter no mobile: o blur fixo custa GPU a cada quadro de rolagem */
+  .site-header.is-scrolled,
+  .site-header.is-menu-open {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(12, 18, 15, 0.94);
+  }
+
   .header__actions .btn--header {
     display: none;
   }
@@ -4436,6 +4444,12 @@ svg path[fill="currentColor"] {
   .edu-card {
     flex-direction: column;
   }
+}
+
+/* Seções fora da tela têm as animações pausadas pelo IntersectionObserver */
+.is-motion-paused,
+.is-motion-paused * {
+  animation-play-state: paused !important;
 }
 
 /* ==========================================================================

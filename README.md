@@ -109,6 +109,7 @@ Também é possível arrastar a pasta para qualquer hospedagem estática.
 - Link “Pular para o conteúdo”, foco visível, navegação por teclado e menu móvel com `aria-expanded`, `inert`, foco preso e retorno de foco ao fechar.
 - Animações e efeitos são desativados em `prefers-reduced-motion: reduce`. Quem estiver com essa preferência ativa vê um botão “Ativar animações” abaixo do card do hero e pode liberar as animações manualmente; a escolha fica salva em `localStorage`.
 - Sem bibliotecas de terceiros, sem rastreadores e sem requisições externas em tempo de carregamento.
+- Animações contínuas são pausadas quando a seção sai da tela e o header dispensa `backdrop-filter` em telas pequenas, reduzindo o custo de CPU/GPU no celular.
 - Fontes locais em WOFF2, avatar leve e capas vetoriais/CSS.
 
 Validação local realizada com Chrome 159 (headless) e Playwright:

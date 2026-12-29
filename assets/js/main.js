@@ -302,6 +302,27 @@
   }
 
   /* ------------------------------------------------------------------------
+     Pausa animações contínuas de seções fora da tela
+     Economiza CPU/GPU no celular sem interromper o que está visível.
+     ------------------------------------------------------------------------ */
+  const animatedSections = Array.from(
+    document.querySelectorAll(".hero, .about, .experience, .projects, .education, .contact, .site-footer")
+  );
+
+  if ("IntersectionObserver" in window && animatedSections.length) {
+    const sectionMotionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("is-motion-paused", !entry.isIntersecting);
+        });
+      },
+      { rootMargin: "80px 0px" }
+    );
+
+    animatedSections.forEach((section) => sectionMotionObserver.observe(section));
+  }
+
+  /* ------------------------------------------------------------------------
      Luz que acompanha o cursor nos cartões
      ------------------------------------------------------------------------ */
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
