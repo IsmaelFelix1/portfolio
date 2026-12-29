@@ -172,18 +172,10 @@
                   <path class="orbit-line orbit-line--dashed" d="M 350 350 C 306 350, 324 280, 299 247"/>
                 </g>
                 <g fill="#d1ff66">
-                  <circle class="flow-dot" r="3.2">
-                    <animateMotion dur="3.8s" begin="0s" repeatCount="indefinite" path="M 150 52 C 194 52, 176 121, 201 153"/>
-                  </circle>
-                  <circle class="flow-dot" r="3.2">
-                    <animateMotion dur="3.8s" begin="-1.2s" repeatCount="indefinite" path="M 350 52 C 306 52, 324 121, 299 153"/>
-                  </circle>
-                  <circle class="flow-dot" r="3.2">
-                    <animateMotion dur="3.8s" begin="-2.1s" repeatCount="indefinite" path="M 150 350 C 194 350, 176 280, 201 247"/>
-                  </circle>
-                  <circle class="flow-dot" r="3.2">
-                    <animateMotion dur="3.8s" begin="-2.9s" repeatCount="indefinite" path="M 350 350 C 306 350, 324 280, 299 247"/>
-                  </circle>
+                  <circle class="flow-dot flow-dot--1" r="3.2"/>
+                  <circle class="flow-dot flow-dot--2" r="3.2"/>
+                  <circle class="flow-dot flow-dot--3" r="3.2"/>
+                  <circle class="flow-dot flow-dot--4" r="3.2"/>
                 </g>
               </svg>
 
@@ -242,6 +234,10 @@
               <span class="orbit-card__badge">Konstroi</span>
             </div>
           </div>
+
+          <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" hidden>
+            <span>Ativar animações</span>
+          </button>
         </div>
       </div>
 

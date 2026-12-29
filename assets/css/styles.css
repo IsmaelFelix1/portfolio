@@ -1194,9 +1194,10 @@ svg path[fill="currentColor"] {
   position: relative;
   z-index: 2;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
 }
 
 .orbit-card__coords {
@@ -1206,6 +1207,48 @@ svg path[fill="currentColor"] {
   line-height: 1.4;
   letter-spacing: 0.09em;
   white-space: nowrap;
+}
+
+/* Controle exibido apenas quando o aparelho está com "reduzir movimento" ativo */
+.motion-toggle {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  gap: 6px;
+  margin: 12px auto 0;
+  padding: 6px 11px;
+  border: 1px solid rgba(209, 255, 102, 0.34);
+  border-radius: 999px;
+  background: rgba(209, 255, 102, 0.07);
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.motion-toggle::before {
+  content: "";
+  flex-shrink: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.motion-toggle:hover {
+  border-color: rgba(209, 255, 102, 0.62);
+  background: rgba(209, 255, 102, 0.14);
+}
+
+.motion-toggle[aria-pressed="true"]::before {
+  box-shadow: 0 0 0 3px rgba(209, 255, 102, 0.18);
 }
 
 .orbit-card__canvas {
@@ -1243,6 +1286,119 @@ svg path[fill="currentColor"] {
 .flow-dot {
   stroke: none;
   filter: drop-shadow(0 0 5px rgba(209, 255, 102, 0.85));
+  animation: flow-dot-1 3.8s linear infinite;
+}
+
+.flow-dot--2 {
+  animation-name: flow-dot-2;
+  animation-delay: -1.2s;
+}
+
+.flow-dot--3 {
+  animation-name: flow-dot-3;
+  animation-delay: -2.1s;
+}
+
+.flow-dot--4 {
+  animation-name: flow-dot-4;
+  animation-delay: -2.9s;
+}
+
+/* Trajetórias dos pontos (mesmas curvas das linhas pontilhadas), em unidades do viewBox */
+@keyframes flow-dot-1 {
+  0% { transform: translate(150px, 52px); }
+  5% { transform: translate(156.1px, 52.5px); }
+  10% { transform: translate(161.4px, 54px); }
+  15% { transform: translate(166px, 56.3px); }
+  20% { transform: translate(169.8px, 59.4px); }
+  25% { transform: translate(173px, 63.3px); }
+  30% { transform: translate(175.7px, 67.8px); }
+  35% { transform: translate(177.9px, 72.8px); }
+  40% { transform: translate(179.8px, 78.3px); }
+  45% { transform: translate(181.3px, 84.3px); }
+  50% { transform: translate(182.6px, 90.5px); }
+  55% { transform: translate(183.8px, 97px); }
+  60% { transform: translate(184.9px, 103.6px); }
+  65% { transform: translate(186.1px, 110.3px); }
+  70% { transform: translate(187.3px, 117.1px); }
+  75% { transform: translate(188.7px, 123.7px); }
+  80% { transform: translate(190.3px, 130.2px); }
+  85% { transform: translate(192.3px, 136.5px); }
+  90% { transform: translate(194.7px, 142.4px); }
+  95% { transform: translate(197.6px, 147.9px); }
+  100% { transform: translate(201px, 153px); }
+}
+
+@keyframes flow-dot-2 {
+  0% { transform: translate(350px, 52px); }
+  5% { transform: translate(343.9px, 52.5px); }
+  10% { transform: translate(338.6px, 54px); }
+  15% { transform: translate(334px, 56.3px); }
+  20% { transform: translate(330.2px, 59.4px); }
+  25% { transform: translate(327px, 63.3px); }
+  30% { transform: translate(324.3px, 67.8px); }
+  35% { transform: translate(322.1px, 72.8px); }
+  40% { transform: translate(320.2px, 78.3px); }
+  45% { transform: translate(318.7px, 84.3px); }
+  50% { transform: translate(317.4px, 90.5px); }
+  55% { transform: translate(316.2px, 97px); }
+  60% { transform: translate(315.1px, 103.6px); }
+  65% { transform: translate(313.9px, 110.3px); }
+  70% { transform: translate(312.7px, 117.1px); }
+  75% { transform: translate(311.3px, 123.7px); }
+  80% { transform: translate(309.7px, 130.2px); }
+  85% { transform: translate(307.7px, 136.5px); }
+  90% { transform: translate(305.3px, 142.4px); }
+  95% { transform: translate(302.4px, 147.9px); }
+  100% { transform: translate(299px, 153px); }
+}
+
+@keyframes flow-dot-3 {
+  0% { transform: translate(150px, 350px); }
+  5% { transform: translate(156.1px, 349.5px); }
+  10% { transform: translate(161.4px, 348px); }
+  15% { transform: translate(166px, 345.6px); }
+  20% { transform: translate(169.8px, 342.5px); }
+  25% { transform: translate(173px, 338.5px); }
+  30% { transform: translate(175.7px, 334px); }
+  35% { transform: translate(177.9px, 328.9px); }
+  40% { transform: translate(179.8px, 323.2px); }
+  45% { transform: translate(181.3px, 317.2px); }
+  50% { transform: translate(182.6px, 310.9px); }
+  55% { transform: translate(183.8px, 304.3px); }
+  60% { transform: translate(184.9px, 297.5px); }
+  65% { transform: translate(186.1px, 290.7px); }
+  70% { transform: translate(187.3px, 283.8px); }
+  75% { transform: translate(188.7px, 277px); }
+  80% { transform: translate(190.3px, 270.4px); }
+  85% { transform: translate(192.3px, 264px); }
+  90% { transform: translate(194.7px, 257.9px); }
+  95% { transform: translate(197.6px, 252.2px); }
+  100% { transform: translate(201px, 247px); }
+}
+
+@keyframes flow-dot-4 {
+  0% { transform: translate(350px, 350px); }
+  5% { transform: translate(343.9px, 349.5px); }
+  10% { transform: translate(338.6px, 348px); }
+  15% { transform: translate(334px, 345.6px); }
+  20% { transform: translate(330.2px, 342.5px); }
+  25% { transform: translate(327px, 338.5px); }
+  30% { transform: translate(324.3px, 334px); }
+  35% { transform: translate(322.1px, 328.9px); }
+  40% { transform: translate(320.2px, 323.2px); }
+  45% { transform: translate(318.7px, 317.2px); }
+  50% { transform: translate(317.4px, 310.9px); }
+  55% { transform: translate(316.2px, 304.3px); }
+  60% { transform: translate(315.1px, 297.5px); }
+  65% { transform: translate(313.9px, 290.7px); }
+  70% { transform: translate(312.7px, 283.8px); }
+  75% { transform: translate(311.3px, 277px); }
+  80% { transform: translate(309.7px, 270.4px); }
+  85% { transform: translate(307.7px, 264px); }
+  90% { transform: translate(305.3px, 257.9px); }
+  95% { transform: translate(302.4px, 252.2px); }
+  100% { transform: translate(299px, 247px); }
 }
 
 .orbit-core {
@@ -1515,8 +1671,11 @@ svg path[fill="currentColor"] {
   animation: marquee 40s linear infinite;
 }
 
-.ticker:hover .ticker__track {
-  animation-play-state: paused;
+/* Só pausa com mouse: no toque o :hover "gruda" e deixaria o letreiro parado no mobile */
+@media (hover: hover) and (pointer: fine) {
+  .ticker:hover .ticker__track {
+    animation-play-state: paused;
+  }
 }
 
 .ticker__group {
@@ -4283,40 +4442,42 @@ svg path[fill="currentColor"] {
    PREFERÊNCIAS DE MOVIMENTO E IMPRESSÃO
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  html {
+  /* O usuário pode ativar as animações manualmente pelo botão do card do hero.
+     Nesse caso a classe motion-allowed é adicionada ao <html>. */
+  html:not(.motion-allowed) {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
+  html:not(.motion-allowed) *,
+  html:not(.motion-allowed) *::before,
+  html:not(.motion-allowed) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 
-  .reveal-ready .reveal {
+  html:not(.motion-allowed) .reveal-ready .reveal {
     opacity: 1 !important;
     transform: none !important;
   }
 
-  .flow-dot {
+  html:not(.motion-allowed) .flow-dot {
     display: none;
   }
 
-  .ticker__track {
+  html:not(.motion-allowed) .ticker__track {
     animation: none;
     transform: none;
   }
 
-  .ticker {
+  html:not(.motion-allowed) .ticker {
     overflow-x: auto;
   }
 
-  .orbit-core__text,
-  .contact__badge-text,
-  .hero__title-mark {
+  html:not(.motion-allowed) .orbit-core__text,
+  html:not(.motion-allowed) .contact__badge-text,
+  html:not(.motion-allowed) .hero__title-mark {
     animation: none;
   }
 }

@@ -18,7 +18,19 @@
   };
 
   const root = document.documentElement;
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const MOTION_STORAGE_KEY = "portfolio:motion";
+
+  let storedMotionPreference = "";
+  try {
+    storedMotionPreference = window.localStorage.getItem(MOTION_STORAGE_KEY) || "";
+  } catch (error) {
+    // Armazenamento indisponível (ex.: navegação privada): usa o padrão do sistema.
+  }
+  if (storedMotionPreference === "on") root.classList.add("motion-allowed");
+
+  const prefersReducedMotion =
+    reducedMotionQuery.matches && !root.classList.contains("motion-allowed");
 
   /* ------------------------------------------------------------------------
      Ano atual e links de perfil
@@ -221,6 +233,44 @@
       desktopQuery.addEventListener("change", handleDesktopChange);
     } else if (typeof desktopQuery.addListener === "function") {
       desktopQuery.addListener(handleDesktopChange);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Ativar animações manualmente quando o aparelho pede movimento reduzido
+     ------------------------------------------------------------------------ */
+  const motionToggle = document.getElementById("motionToggle");
+  const motionToggleLabel = motionToggle ? motionToggle.querySelector("span") : null;
+
+  function syncMotionToggle() {
+    if (!motionToggle) return;
+    const reduced = reducedMotionQuery.matches;
+    const allowed = root.classList.contains("motion-allowed");
+    motionToggle.hidden = !reduced;
+    motionToggle.setAttribute("aria-pressed", String(reduced && allowed));
+    if (motionToggleLabel) {
+      motionToggleLabel.textContent = allowed ? "Pausar animações" : "Ativar animações";
+    }
+  }
+
+  if (motionToggle) {
+    syncMotionToggle();
+
+    motionToggle.addEventListener("click", () => {
+      const allowed = root.classList.toggle("motion-allowed");
+      try {
+        window.localStorage.setItem(MOTION_STORAGE_KEY, allowed ? "on" : "off");
+      } catch (error) {
+        // Sem armazenamento disponível: a escolha vale só para esta visita.
+      }
+      syncMotionToggle();
+    });
+
+    const handleReducedMotionChange = () => syncMotionToggle();
+    if (typeof reducedMotionQuery.addEventListener === "function") {
+      reducedMotionQuery.addEventListener("change", handleReducedMotionChange);
+    } else if (typeof reducedMotionQuery.addListener === "function") {
+      reducedMotionQuery.addListener(handleReducedMotionChange);
     }
   }
 

@@ -20,7 +20,7 @@ Seção de Formação com o tecnólogo pela UNIFOR incluído:
 - **Projetos** Destrava Língu e Blog Pessoal, com capas ilustrativas feitas em HTML/CSS e chamada para o GitHub.
 - **Formação e stack**: Tecnólogo em Análise e Desenvolvimento de Sistemas pela UNIFOR (2017–2020), MBA em Engenharia de Software (USP/Esalq, em andamento), Computer Support Specialist (SENAI/SC) e agrupamento de tecnologias e competências.
 - **Contato** com link confirmado para o GitHub e botão para copiar o endereço do portfólio.
-- Layout responsivo, menu móvel com foco preso e fechamento por `Esc`, navegação com seção ativa, animações de entrada, efeito de luz nos cartões e respeito a `prefers-reduced-motion`.
+- Layout responsivo, menu móvel com foco preso e fechamento por `Esc`, navegação com seção ativa, animações de entrada, efeito de luz nos cartões e respeito a `prefers-reduced-motion`. O “mapa de atuação” usa animações CSS (inclusive os pontos que percorrem as linhas), sem depender de SMIL.
 
 ## Ver localmente
 
@@ -107,7 +107,7 @@ Também é possível arrastar a pasta para qualquer hospedagem estática.
 
 - Estrutura semântica com `header`, `nav`, `main`, `section`, `article`, `aside` e `footer`.
 - Link “Pular para o conteúdo”, foco visível, navegação por teclado e menu móvel com `aria-expanded`, `inert`, foco preso e retorno de foco ao fechar.
-- Animações e efeitos são desativados em `prefers-reduced-motion: reduce`.
+- Animações e efeitos são desativados em `prefers-reduced-motion: reduce`. Quem estiver com essa preferência ativa vê um botão “Ativar animações” abaixo do card do hero e pode liberar as animações manualmente; a escolha fica salva em `localStorage`.
 - Sem bibliotecas de terceiros, sem rastreadores e sem requisições externas em tempo de carregamento.
 - Fontes locais em WOFF2, avatar leve e capas vetoriais/CSS.
 
