@@ -13,8 +13,8 @@
      ------------------------------------------------------------------------ */
   const PROFILE_LINKS = {
     github: "https://github.com/IsmaelFelix1",
-    linkedin: "", // ex.: "https://www.linkedin.com/in/seu-perfil"
-    email: "", // ex.: "voce@email.com"
+    linkedin: "https://www.linkedin.com/in/ismael-felix-075b74173/", // ex.: "https://www.linkedin.com/in/seu-perfil"
+    email: "ismael.duarte017@gmail.com", // ex.: "voce@email.com"
   };
 
   const root = document.documentElement;
